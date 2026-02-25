@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Puteri Balqis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset Dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden; 
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Kontainer Utama */
+        .container {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        /* Efek Teks Utama */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5rem;
+            color: #fff;
+            text-shadow: 
+                0 0 10px #ff00de,
+                0 0 20px #ff00de,
+                0 0 40px #ff00de,
+                0 0 80px #ff00de;
+            animation: glow 2s ease-in-out infinite alternate;
+            margin-bottom: 10px;
+            opacity: 0;
+            animation: fadeIn 2s ease-out forwards, glow 2s ease-in-out infinite alternate;
+        }
+
+        p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeIn 2s ease-out 1s forwards;
+        }
+
+        /* Animasi Muncul */
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 
+                0 0 10px #ff00de,
+                0 0 20px #ff00de,
+                0 0 30px #ff00de;
+            }
+            to {
+                text-shadow: 
+                0 0 20px #ff00de,
+                0 0 30px #ff0080,
+                0 0 50px #ff0080,
+                0 0 100px #ff0080;
+            }
+        }
+
+        /* Styling Hati Jatuh */
+        .heart {
+            position: absolute;
+            color: #ff4081;
+            font-size: 20px;
+            top: -20px;
+            animation: fall linear infinite;
+            opacity: 0.8;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            0% {
+                top: -10%;
+                transform: translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                top: 110%;
+                transform: translateX(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsif untuk HP */
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            p { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>I love you<br>Puteri Balqis ❤️</h1>
+        <p>You are my universe</p>
+    </div>
+
+    <script>
+        // Fungsi untuk membuat hati jatuh
+        function createHearts() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // Posisi horizontal acak
+            heart.style.left = Math.random() * 100 + 'vw';
+            
+            // Durasi animasi acak agar tidak seragam
+            heart.innerHTML = '❤️'; // Isi hati
+            document.body.appendChild(heart);
+
+            // Hapus elemen setelah animasi selesai agar browser tidak berat
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        // Buat hati baru setiap 500 milidetik
+        setInterval(createHearts, 300);
+    </script>
+</body>
+</html>
